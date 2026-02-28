@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+    :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --accent: #38bdf8; /* Cyber Blue */
+        --success: #22c55e;
+        --text: #f8fafc;
+        --text-dim: #94a3b8;
+    }
+
+    body {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        width: 280px;
+        padding: 20px;
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+    }
+
+    /* Modern CSS Scraper Logo */
+    .logo-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .scraper-icon {
+        position: relative;
+        width: 50px;
+        height: 50px;
+        background: var(--card);
+        border: 2px solid var(--accent);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+
+    /* The "Scanning" Line Effect */
+    .scraper-icon::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+        animation: scan 2s linear infinite;
+    }
+
+    @keyframes scan {
+        0% { top: 10%; opacity: 0; }
+        50% { opacity: 1; }
+        100% { top: 90%; opacity: 0; }
+    }
+
+    .title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-top: 10px;
+        text-transform: uppercase;
+        color: var(--accent);
+    }
+
+    .desc {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-bottom: 20px;
+    }
+
+    /* Action Button */
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 800;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    button:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    button:disabled {
+        background: #334155;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+    /* Status Section */
+    .status-box {
+        margin-top: 15px;
+        padding: 10px;
+        background: rgba(15, 23, 42, 0.5);
+        border-radius: 6px;
+        min-height: 20px;
+    }
+
+    .status-text {
+        font-size: 12px;
+        color: var(--text-dim);
+    }
+
+    .loader {
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--text-dim);
+        border-bottom-color: transparent;
+        border-radius: 50%;
+        display: inline-block;
+        animation: rotation 1s linear infinite;
+        margin-right: 8px;
+        display: none;
+    }
+
+    @keyframes rotation {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="logo-container">
+    <div class="scraper-icon">🔍</div>
+    <div class="title">Review Fetcher</div>
+    <div class="desc">Apple App Store Scraper</div>
+</div>
+
+<button id="downloadBtn">
+    <span>Download CSV</span>
+</button>
+
+<div class="status-box">
+    <span class="loader" id="spinner"></span>
+    <span class="status-text" id="status">Ready to extract</span>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

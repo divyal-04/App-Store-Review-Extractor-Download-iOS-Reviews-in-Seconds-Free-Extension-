@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "App Store Review Downloader",
+  "version": "1.0",
+  "description": "Download App Store reviews as CSV",
+  "permissions": [
+    "activeTab",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "host_permissions": [
+    "https://itunes.apple.com/*"
+  ]
+}
